@@ -76,10 +76,12 @@
     width: min(36rem, calc(100% - 3rem));   /* 576px, as in our earlier work; bottom right, 24px in from the corner */
   }
   .sam[data-state="min"] { width: auto; }
-  .launcher { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--fill-brand); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.2); transition: transform .15s, background-color .15s; animation: pop .18s ease-out; }
-  .launcher:hover { transform: scale(1.06); background: #163b4c; }
-  .launcher:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--fill-brand); }
-  .launcher .ico { width: 28px; height: 28px; }
+  /* Life's SamaritanIconButton: filled, lg (56px), circle. Gradient and states are Life's samaritan fill tokens. */
+  .launcher { width: 56px; height: 56px; padding: 8px; border-radius: 50%; border: 0; background-image: linear-gradient(to right, #af50af, #5f73ba); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.15); transition: background-color .15s, box-shadow .15s; animation: pop .18s ease-out; }
+  .launcher:hover { background-image: linear-gradient(to right, #773177, #33447a); }
+  .launcher:active { background-image: linear-gradient(to right, #521e52, #24315b); }
+  .launcher:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1d4c60; }
+  .launcher .ico { width: 100%; height: 100%; }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .sam [hidden] { display: none !important; }
 
