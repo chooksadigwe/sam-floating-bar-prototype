@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam floating bar · Option C · wireframe background, bottom right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Tokens read from the running design system (localhost:5250/#floating-bar, light theme) */
+  :root {
+    --surface: #ffffff;
+    --border-subtle: #cccccc;      /* chips, card outline */
+    --border-default: #949494;     /* the chat field's outline */
+    --text: #1a1a1a;
+    --text-subtle: #5e5e5e;
+    --fill-brand: #1d4c60;         /* Life's teal: focus ring, send button */
+    --sam: #9a429a;                /* the "Sam" wordmark and heart-pulse icon */
+    --shadow: 0 0 0 0 transparent;
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+    --page: #ffffff;
+    --skel: #e5e5e5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }   /* one fold: the page never scrolls */
+  body {
+    font-family: Lato, "Noto Sans", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--page);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  svg { display: block; flex: none; }
+  .ico.sam-ico { fill: currentColor; stroke: none; }
+  .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Background: wireframe loader of a Learning Lab part, above the fold ---------- */
+  .fold { height: 100vh; display: flex; flex-direction: column; background: var(--page); }
+  .sk { display: block; background: var(--skel); border-radius: 4px; }
+  .sk.pill { border-radius: 999px; }
+  .topbar { flex: none; height: 72px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; padding: 0 32px; gap: 20px; }
+  .topbar .logo { width: 168px; height: 30px; }
+  .topbar .nav { width: 84px; height: 20px; }
+  .topbar .grow { flex: 1; }
+  .topbar .course { width: 232px; height: 18px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--fill-brand); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  .content { flex: 1; min-height: 0; overflow: hidden; padding: 28px 64px 0; }
+  .crumbs { display: flex; align-items: center; gap: 12px; }
+  .crumbs i { color: var(--border-default); font-style: normal; }
+  .stepper { display: flex; align-items: flex-start; margin: 26px 0 0; max-width: 1180px; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 28px; flex: none; }
+  .step .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--skel); }
+  .step.now .dot { background: #fff; border: 3px solid var(--fill-brand); }
+  .step .sk { width: 30px; height: 7px; }
+  .line { flex: 1; height: 3px; background: var(--skel); margin-top: 12px; }
+  .kicker { margin-top: 22px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 14px 0 12px; letter-spacing: -.01em; }
+  .rule { height: 1px; background: var(--border-subtle); margin: 28px 0 28px; }
+  h2 { font-size: 22px; margin: 0 0 18px; }
+  .copy { max-width: 540px; }
+  .copy .sk { height: 13px; margin-bottom: 11px; }
+  .copy .gap { height: 8px; }
+  .bullets { list-style: none; padding: 0; margin: 0; }
+  .bullets li { display: flex; align-items: center; gap: 14px; height: 36px; }
+  .bullets li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--skel); flex: none; margin-left: 4px; }
+  .bullets li .sk { height: 13px; }
+
+  /* ---------- Sam: the floating bar, option C ---------- */
+  .sam {
+    position: fixed; z-index: 30;
+    right: 24px; bottom: 24px;
+    width: min(36rem, calc(100% - 3rem));   /* 576px, as in our earlier work; bottom right, 24px in from the corner */
+  }
+  .sam [hidden] { display: none !important; }
+
+  /* The card. Compact and open share the open floating box's styling: white, subtle outline,
+     16px top / 32px bottom corners, 12px padding, large shadow. */
+  .card-sam {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;   /* chosen: card 24, chat field 20, padding 12 */
+    padding: 12px;
+    box-shadow: var(--shadow-lg);
+    animation: rise .2s ease-out;
+  }
+  .card-sam.open { height: min(45rem, calc(100vh - 112px)); display: flex; flex-direction: column; }   /* the design system's floating box: up to 45rem, 24px off the bottom, clear of the top bar */
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; min-height: 40px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px 6px 8px; margin-left: -4px; border-radius: 8px; border: 0; background: transparent; color: var(--sam); font-weight: 700; }
+  .ctx {
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 28px; padding: 0 10px 0 8px;
+    border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface);
+    font-size: 14px; font-weight: 700; color: var(--text-subtle);
+  }
+  .ctx .ico { width: 16px; height: 16px; }
+  .ctxrow .ctx { height: 32px; border-width: 2px; padding: 0 8px 0 10px; gap: 8px; }
+  .ctxrow .ctx .ico { width: 18px; height: 18px; }
+  .ctxrow .ctx .x { display: inline-grid; place-items: center; width: 20px; height: 20px; border: 0; background: transparent; padding: 0; border-radius: 50%; color: var(--text-subtle); }
+  .ctxrow .ctx .x:hover { background: #ececec; color: var(--text); }
+  .ctxrow .ctx .x .ico { width: 16px; height: 16px; }
+  .ctx span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .icbtn { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent; color: var(--text-subtle); }
+  .icbtn:hover { background: #f0f0f0; color: var(--text); }
+  .icbtn[aria-pressed="true"] { background: #d5e6ee; color: var(--fill-brand); border-radius: 50%; }
+  .icbtn[aria-pressed="true"]:hover { background: #c6dde8; }
+  .head > .icbtn:last-child, .head > .hr { margin-left: auto; }
+  .hr { display: flex; gap: 4px; }
+  .htitle { font-weight: 700; color: var(--text-subtle); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 4px 8px 2px; }
+  .hitem { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; text-align: left; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid #ececec; background: transparent; border-radius: 12px; font-size: 14px; font-weight: 700; }
+  .hitem small { font-weight: 400; color: var(--text-subtle); white-space: nowrap; }
+  .hitem:hover { background: #f4f4f4; }
+
+  /* The chat field: Life's field, 24px corners, 1px default outline, shadow that lifts on hover and focus. */
+  .field {
+    background: var(--surface);
+    border: 1px solid var(--border-default);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .15s, border-color .15s;
+    overflow: hidden;
+  }
+  .field:hover { box-shadow: var(--shadow-md); }
+  .field:focus-within { box-shadow: var(--shadow-lg); border-color: #163746; }
+  .frow { display: flex; align-items: center; gap: 4px; padding: 0 12px; min-height: 64px; }
+  .frow .icbtn { width: 40px; height: 40px; border-radius: 50%; }
+  .frow input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--text); padding: 0 6px;
+  }
+  .frow input::placeholder { color: var(--text-subtle); font-style: italic; opacity: 1; }
+  .send { display: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--fill-brand); color: #fff; place-items: center; }
+  .has-text .send { display: inline-grid; }
+  .has-text .voice { display: none; }
+  .field.tall .frow { flex-wrap: wrap; gap: 0; padding: 12px 12px 8px; min-height: 0; }
+  .field.tall .ctxrow { width: 100%; padding: 12px 0 8px; }
+  .field.tall input { flex-basis: 100%; height: 40px; padding: 0 4px; }
+  .field.tall .tools { display: flex; width: 100%; align-items: center; }
+  .field.tall .tools .spacer { flex: 1; }
+  .note { font-size: 12px; line-height: 16px; color: var(--text-subtle); text-align: right; padding: 8px 16px 0; }
+
+  /* Chips: Life's chip, as the design system draws its starters. Pill, 2px subtle border, 14px bold. */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px;
+    border: 2px solid var(--border-subtle); border-radius: 999px; background: var(--surface);
+    font-size: 14px; font-weight: 700; color: var(--text-subtle); white-space: nowrap;
+    transition: border-color .12s, background .12s, color .12s;
+  }
+  .pill.more { background: #d5e6ee; border-color: #d5e6ee; color: #1d4c60; gap: 6px; }
+  .pill.more:hover { background: #c6dce7; border-color: #c6dce7; color: #1d4c60; }
+  .pill svg { width: 16px; height: 16px; }
+  .pill:hover { border-color: var(--border-default); background: #f6f6f6; color: var(--text); }
+  .sam :focus-visible { outline: 2px solid var(--fill-brand); outline-offset: 2px; }
+  .sam input:focus-visible { outline: none; }   /* the field itself shows focus (darker outline, lifted shadow) */
+
+  /* Open conversation */
+  .convo { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 12px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+  .convo .sam-msg { max-width: 92%; }
+  .convo .me { align-self: flex-end; background: #f0f0f0; border-radius: 16px 16px 4px 16px; padding: 8px 14px; max-width: 80%; }
+  .convo .stub { color: var(--text-subtle); font-style: italic; font-size: 12px; }
+  .card-sam.open.hug { height: auto; max-height: min(45rem, calc(100vh - 112px)); }   /* history: the card hugs its list */
+  .open .pills { margin: 0 0 8px; }
+  .empty { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 8px 12px; }
+  .badge { width: 72px; height: 72px; border-radius: 50%; background: #f3edfb; display: grid; place-items: center; color: #2b2233; }
+  .badge .sam-color { width: 36px; height: 36px; }
+  .lead { margin: 28px 0 0; font-size: 20px; line-height: 1.3; color: var(--text-subtle); }
+  .qs { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 36px; width: 100%; }
+  .q { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 40px; padding: 8px 22px; border: 1px solid #b3b3b3; border-radius: 999px; background: var(--surface); color: var(--text-subtle); font-size: 14px; font-weight: 700; line-height: 1.25; text-wrap: balance; transition: border-color .12s, background .12s, color .12s; }
+  .q:hover { border-color: var(--border-default); background: #f6f6f6; color: var(--text); }
+
+  /* Prototype controls (not part of the design) */
+  .proto { position: fixed; left: 12px; bottom: 12px; z-index: 40; background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.12); font-size: 14px; }
+  .proto div { display: flex; gap: 2px; background: #efefef; border-radius: 6px; padding: 2px; }
+  .proto button { border: 0; background: transparent; border-radius: 5px; padding: 6px 16px; font-family: inherit; font-weight: 700; font-size: 14px; line-height: 20px; color: var(--text-subtle); cursor: pointer; }
+  .proto button:hover { color: var(--text); }
+  .proto button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+
+  @media (max-width: 900px) { .content { padding: 24px 24px 0; } .proto { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .card-sam { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="fold">
+  <header class="topbar" aria-hidden="true">
+    <span class="sk logo"></span><span class="sk nav"></span><span class="sk nav"></span><span class="sk nav"></span>
+    <span class="grow"></span><span class="sk course"></span><span class="avatar">AL</span>
+  </header>
+
+  <main class="content" id="content">
+    <div class="crumbs" aria-hidden="true"><span class="sk" style="width:170px;height:12px"></span><i>/</i><span class="sk" style="width:170px;height:12px"></span><i>/</i><span class="sk" style="width:96px;height:12px"></span></div>
+
+    <div class="stepper" aria-hidden="true">
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step now"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span><span class="line"></span>
+      <span class="step"><span class="dot"></span><span class="sk"></span></span>
+    </div>
+
+    <span class="sk kicker" style="width:96px;height:11px" aria-hidden="true"></span>
+    <h1>What it is and why it matters</h1>
+    <span class="sk" style="width:460px;height:12px" aria-hidden="true"></span>
+    <div class="rule"></div>
+
+    <h2>What is translational simulation?</h2>
+    <div class="copy" aria-hidden="true">
+      <span class="sk" style="width:100%"></span><span class="sk" style="width:78%"></span>
+      <span class="gap" style="display:block"></span>
+      <span class="sk" style="width:34%"></span>
+      <span class="gap" style="display:block"></span>
+      <ul class="bullets" id="bullets">
+        <li><span class="sk" style="width:240px"></span></li>
+        <li><span class="sk" style="width:210px"></span></li>
+        <li><span class="sk" style="width:330px"></span></li>
+        <li><span class="sk" style="width:260px"></span></li>
+        <li><span class="sk" style="width:300px"></span></li>
+        <li><span class="sk" style="width:180px"></span></li>
+        <li><span class="sk" style="width:280px"></span></li>
+        <li><span class="sk" style="width:350px"></span></li>
+      </ul>
+    </div>
+  </main>
+</div>
+
+<div class="sam" id="sam" data-state="compact" role="region" aria-label="Sam"></div>
+
+<div class="proto" aria-label="Prototype controls">
+  <div>
+    <button data-go="compact" aria-pressed="true">Compact</button>
+    <button data-go="open" aria-pressed="false">Open</button>
+    <button data-go="history" aria-pressed="false">History</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CONTEXT = 'Reading: What it is and why it matters';
+  const ACTIONS = [
+    { label: 'Reflect on this lesson', reply: "Let's reflect on it. In your own words, what is the difference between in situ and translational simulation?" },
+    { label: 'Explain a term',         reply: 'Which term would you like explained? Pick one from this lesson, such as “diagnostic” or “interventional”, or type your own.' },
+    { label: 'Apply to my project',    reply: "Tell me about the project you have in mind and I'll connect this lesson to it." },
+  ];
+  const I = {
+    plus:  '<path d="M5 12h14M12 5v14"/>',
+    mic:   '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+    wave:  '<path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/>',
+    minus: '<path d="M5 12h14"/>',
+    history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    down:  '<path d="m6 9 6 6 6-6"/>',
+    up:    '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>',
+    grid:  '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  };
+  const samIco = () => `<svg class="ico sam-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.0584 16.8758C18.0427 16.8921 18.0269 16.9083 18.0109 16.9243L13.9493 20.9859C12.873 22.0622 11.1279 22.0622 10.0516 20.9859L3.51517 14.4494C1.17203 12.1063 1.17203 8.30729 3.51517 5.96415C5.85817 3.62115 9.65682 3.621 12 5.9637C14.3432 3.621 18.1418 3.62115 20.4848 5.96415C22.828 8.30729 22.828 12.1063 20.4848 14.4494L18.0584 16.8758ZM13.4147 7.37836L10.4781 10.315C9.89229 10.9007 9.89229 11.8505 10.4781 12.4363C11.0639 13.0221 12.0136 13.0221 12.5994 12.4363L13.0611 11.9746C14.4279 10.6077 16.644 10.6077 18.0109 11.9746C18.3903 12.354 18.6643 12.7988 18.8331 13.2727L19.0706 13.0352C20.6327 11.4731 20.6327 8.94046 19.0706 7.37836C17.5087 5.81641 14.9768 5.81672 13.4147 7.37836ZM16.6276 15.4782L15.462 16.6439C15.4534 16.6525 15.445 16.6612 15.4368 16.67L12.5351 19.5716C12.2398 19.8669 11.7611 19.8669 11.4658 19.5716L4.92939 13.0352C3.36729 11.4731 3.36729 8.94046 4.92938 7.37836C6.49148 5.81627 9.02414 5.81627 10.5862 7.37836L9.06386 8.90074C7.69703 10.2676 7.69703 12.4837 9.06386 13.8505C10.4307 15.2173 12.6468 15.2173 14.0136 13.8505L14.4753 13.3888C15.0611 12.803 16.0109 12.803 16.5966 13.3888C17.1719 13.964 17.1822 14.8903 16.6276 15.4782Z"/></svg>`;
+  const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+  const QUESTIONS = [
+    { q: 'What is translational simulation?', a: 'Translational simulation is simulation with a clear line of sight to healthcare improvement.' },
+    { q: 'How is translational simulation different from educational simulation?', a: 'The defining feature is purpose: translational simulation aims to improve how care is delivered, wherever it runs.' },
+    { q: 'How do I narrow a broad improvement topic into a simulation focus?', a: 'Start from a real problem, then ask what you need to learn about it. I can help you narrow it step by step.' },
+  ];
+  const CHATS = [
+    { title: 'Difference between in situ and translational simulation', when: 'Today' },
+    { title: 'Explain “latent safety threat”', when: 'Yesterday' },
+    { title: 'Plan a simulation for a revised sepsis pathway', when: 'Mon' },
+  ];
+  const root = document.getElementById('sam');
+  let state = 'compact';
+  let draft = '';
+  let prev = 'compact';       // where the history toggle goes back to
+  let messages = [];           // { who: 'me' | 'sam', text }
+
+  const pills = () => `<div class="pills" role="group" aria-label="Questions to start with">${
+    QUESTIONS.slice(0, 1).map((x, i) => `<button class="pill" data-q="${i}">${x.q}</button>`).join('')}<button class="pill more" data-more="1">More questions ${ico('arrow')}</button></div>`;
+
+  const head = (right, showCtx = false) => `
+    <div class="head">
+      <span class="wordmark">${samIco()}Sam</span>
+      ${showCtx ? `<span class="ctx">${ico('grid')}<span>${CONTEXT}</span></span>` : ''}
+      ${right}
+    </div>`;
+
+  const q = v => v.replace(/"/g, '&quot;');
+  /* The chat field: page chip on top, the text, then the plus at the left and the voice tools at the right. */
+  const tallField = (ph) => `
+    <div class="field tall" id="field">
+      <div class="frow">
+        <input id="inp" type="text" autocomplete="off" placeholder="${ph}" aria-label="Message Sam" value="${q(draft)}">
+        <div class="tools">
+          <button class="icbtn" aria-label="Add attachment" disabled style="opacity:.45;cursor:default">${ico('plus')}</button>
+          <span class="spacer"></span>
+          <button class="icbtn voice" aria-label="Dictate">${ico('mic')}</button>
+          <button class="icbtn voice" aria-label="Talk to Sam">${ico('wave')}</button>
+          <button class="send" aria-label="Send">${ico('up')}</button>
+        </div>
+      </div>
+    </div>`;
+
+  const simpleRow = (ph) => `
+    <div class="field" id="field">
+      <div class="frow">
+        <button class="icbtn" aria-label="Add attachment" disabled style="opacity:.45;cursor:default">${ico('plus')}</button>
+        <input id="inp" type="text" autocomplete="off" placeholder="${ph}" aria-label="Message Sam" value="${q(draft)}">
+        <button class="icbtn voice" aria-label="Dictate">${ico('mic')}</button>
+        <button class="icbtn voice" aria-label="Talk to Sam">${ico('wave')}</button>
+        <button class="send" aria-label="Send">${ico('up')}</button>
+      </div>
+    </div>`;
+
+  function render(focus) {
+    root.dataset.state = state;
+    if (state === 'compact') {
+      root.innerHTML = `<div class="card-sam">
+        ${head(`<button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="false">${ico('history')}</button>`)}
+        ${tallField('Sam here – what do you want to do?...')}
+        ${pills()}
+      </div>`;
+    } else if (state === 'history') {
+      root.innerHTML = `<div class="card-sam open hug">
+        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="true">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Collapse Sam" title="Collapse">${ico('down')}</button></span>`)}
+        <div class="convo" aria-label="Chat history">
+          <div class="htitle">Recent chats</div>
+          ${CHATS.map((c, i) => `<button class="hitem" data-chat="${i}"><span>${c.title}</span><small>${c.when}</small></button>`).join('')}
+          <div class="stub">Prototype: these are placeholder chats.</div>
+        </div>
+      </div>`;
+    } else {
+      const log = messages.map(m => m.who === 'me'
+        ? `<div class="me">${esc(m.text)}</div>`
+        : `<div class="sam-msg">${esc(m.text)}</div>`).join('');
+      root.innerHTML = `<div class="card-sam open">
+        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="false">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Collapse Sam" title="Collapse">${ico('down')}</button></span>`)}
+        ${messages.length ? `<div class="convo" id="convo" aria-live="polite">
+          ${log}
+          <div class="stub">Prototype: Samaritan’s real answer would continue here.</div>
+        </div>` : `<div class="empty">
+          <div class="badge"><svg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' class='sam-color' viewBox='0 0 24 24' fill='none'><path d='M10.6066 11.5894C11.3892 12.3499 12.6401 12.343 13.4142 11.5689L14.1213 10.8618C15.2929 9.69019 17.1924 9.69024 18.364 10.8618C18.9073 11.4052 19.1987 12.105 19.2381 12.8163L20.1319 11.9225C21.8893 10.1651 21.8893 7.31586 20.1319 5.5585C18.3745 3.80114 15.5253 3.80114 13.7679 5.5585L10.5628 8.76378C9.81159 9.53952 9.8124 10.7733 10.5652 11.548L10.6066 11.5894Z' fill='#DBC6EC'/><path d='M17.6435 11.5556L17.6702 11.5824C18.4372 12.3637 18.4335 13.6185 17.659 14.3952L17.6569 14.3973L12.5035 19.5508C12.2254 19.8288 11.7746 19.8288 11.4966 19.5508L3.86831 11.9225C2.11095 10.1651 2.11095 7.31586 3.86831 5.5585C5.62567 3.80114 8.47492 3.80114 10.2323 5.5585L11.2929 6.61916L9.87868 8.03333C8.70711 9.2049 8.70711 11.1044 9.87868 12.276C11.0503 13.4475 12.9497 13.4475 14.1213 12.276L14.8285 11.5689C15.605 10.7923 16.8614 10.7879 17.6435 11.5556Z' fill='#EFDFFC'/><path fill-rule='evenodd' clip-rule='evenodd' d='M12.0001 5.91208L13.0608 4.85139C15.2087 2.70351 18.6911 2.70351 20.839 4.85139C22.9869 6.99927 22.9869 10.4817 20.839 12.6296L18.4193 15.0493L18.3678 15.1006C18.3665 15.1019 18.3653 15.1032 18.364 15.1045L13.2106 20.2579C12.542 20.9264 11.4581 20.9264 10.7895 20.2579L3.16121 12.6296C1.01332 10.4817 1.01332 6.99927 3.16121 4.85139C5.30909 2.70351 8.7915 2.70351 10.9394 4.85139L12.0001 5.91208ZM12.5035 19.5508C12.2254 19.8288 11.7746 19.8288 11.4966 19.5508L3.86831 11.9225C2.11095 10.1651 2.11095 7.31586 3.86831 5.5585C5.62567 3.80114 8.47492 3.80114 10.2323 5.5585L11.2929 6.61916L9.87868 8.03333C8.70711 9.2049 8.70711 11.1044 9.87868 12.276C11.0502 13.4475 12.9497 13.4475 14.1213 12.276L14.8285 11.5689C15.6095 10.7879 16.8758 10.7879 17.6569 11.5689C18.4372 12.3493 18.4379 13.614 17.659 14.3952C17.6583 14.3959 17.6576 14.3966 17.6569 14.3973L12.5035 19.5508ZM20.1319 11.9225L19.2381 12.8163C19.1987 12.105 18.9073 11.4051 18.364 10.8618C17.1924 9.69024 15.2929 9.69019 14.1213 10.8618L13.4142 11.5689C12.6332 12.3499 11.3668 12.3499 10.5858 11.5689C9.80474 10.7878 9.80474 9.52148 10.5858 8.74044L13.7679 5.5585C15.5253 3.80114 18.3745 3.80114 20.1319 5.5585C21.8893 7.31586 21.8893 10.1651 20.1319 11.9225Z' fill='#1F1F1F'/></svg></div>
+          <p class="lead">Samaritan will help you understand</p>
+          <div class="qs" role="group" aria-label="Questions to start with">${QUESTIONS.map((x, i) => `<button class="q" data-q="${i}">${x.q}</button>`).join('')}</div>
+        </div>`}
+        <div>
+          ${tallField('Sam here – what do you want to do?...')}
+        </div>
+      </div>`;
+      const c = document.getElementById('convo'); if (c) c.scrollTop = c.scrollHeight;
+    }
+    syncText();
+    document.querySelectorAll('.proto button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === state));
+    if (focus) { const i = document.getElementById('inp'); i && i.focus({ preventScroll: true }); }
+  }
+
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function syncText() {
+    const f = document.getElementById('field');
+    if (f) f.classList.toggle('has-text', draft.trim().length > 0);
+  }
+  // .has-text lives on the field, so the send button swap works in every state
+  const style = document.createElement('style');
+  style.textContent = '.field.has-text .send{display:inline-grid}.field.has-text .voice{display:none}';
+  document.head.appendChild(style);
+
+  function say(text, replyText) {
+    messages.push({ who: 'me', text });
+    messages.push({ who: 'sam', text: replyText });
+    draft = ''; state = 'open'; render(true);
+  }
+  function submit() {
+    const t = draft.trim(); if (!t) return;
+    say(t, "Thanks. I'm looking at that in the context of this reading.");
+  }
+
+  root.addEventListener('input', e => { if (e.target.id === 'inp') { draft = e.target.value; syncText(); } });
+  root.addEventListener('keydown', e => {
+    if (e.target.id === 'inp' && e.key === 'Enter') { e.preventDefault(); submit(); }
+    if (e.key === 'Escape' && (state === 'open' || state === 'history')) { state = 'compact'; render(false); }
+  });
+  root.addEventListener('click', e => {
+    const t = e.target.closest('button, .field'); if (!t) return;
+    if (t.dataset.more) { messages = []; state = 'open'; render(true); return; }
+    if (t.dataset.q) { const x = QUESTIONS[+t.dataset.q]; say(x.q, x.a); return; }
+    if (t.dataset.action) { const a = ACTIONS[+t.dataset.action]; say(a.label, a.reply); return; }
+    if (t.id === 'history') { if (state === 'history') { state = prev; } else { prev = state; state = 'history'; } render(false); return; }
+    if (t.dataset.chat) { const c = CHATS[+t.dataset.chat]; messages = [{ who: 'me', text: c.title }, { who: 'sam', text: 'Picking up where we left off. (Prototype: the saved conversation would load here.)' }]; state = 'open'; render(true); return; }
+    if (t.id === 'collapse') { state = 'compact'; render(false); return; }
+    if (t.classList.contains('send')) { submit(); return; }
+  });
+  document.addEventListener('click', e => {
+    // A click on something Sam just re-rendered is no longer inside the box: it is still a click on Sam.
+    if ((state === 'open' || state === 'history') && e.target.isConnected && !root.contains(e.target) && !e.target.closest('.proto')) { state = 'compact'; render(false); }
+  });
+  document.querySelector('.proto').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state = b.dataset.go; if (state === 'open' && !messages.length) { /* show the greeting state */ } render(false);
+  });
+
+  render(false);
+
+  /* One fold: a bullet row that would cross the bottom edge is dropped, so nothing is cut off mid-row. */
+  const fit = () => {
+    const box = document.getElementById('content').getBoundingClientRect();
+    document.querySelectorAll('#bullets li').forEach(li => { li.style.display = ''; });
+    document.querySelectorAll('#bullets li').forEach(li => {
+      if (li.getBoundingClientRect().bottom > box.bottom - 12) li.style.display = 'none';
+    });
+  };
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
