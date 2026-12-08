@@ -162,13 +162,15 @@
   .frow input {
     flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--text); padding: 0 6px;
   }
+  .frow textarea { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; line-height: 24px; color: var(--text); padding: 8px 4px; resize: none; overflow-y: auto; max-height: 176px; display: block; }
+  .frow textarea::placeholder { color: var(--text-subtle); font-style: italic; opacity: 1; }
   .frow input::placeholder { color: var(--text-subtle); font-style: italic; opacity: 1; }
   .send { display: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--fill-brand); color: #fff; place-items: center; }
   .has-text .send { display: inline-grid; }
   .has-text .voice { display: none; }
   .field.tall .frow { flex-wrap: wrap; gap: 0; padding: 12px 12px 8px; min-height: 0; }
   .field.tall .ctxrow { width: 100%; padding: 12px 0 8px; }
-  .field.tall input { flex-basis: 100%; height: 40px; padding: 0 4px; }
+  .field.tall textarea { flex-basis: 100%; min-height: 40px; padding: 8px 4px; }
   .field.tall .tools { display: flex; width: 100%; align-items: center; }
   .field.tall .tools .spacer { flex: 1; }
   .note { font-size: 12px; line-height: 16px; color: var(--text-subtle); text-align: right; padding: 8px 16px 0; }
@@ -350,7 +352,7 @@
   const tallField = (ph) => `
     <div class="field tall" id="field">
       <div class="frow">
-        <input id="inp" type="text" autocomplete="off" placeholder="${ph}" aria-label="Message Sam" value="${q(draft)}">
+        <textarea id="inp" rows="1" autocomplete="off" placeholder="${ph}" aria-label="Message Sam">${esc(draft)}</textarea>
         <div class="tools">
           <button class="icbtn" aria-label="Add attachment" disabled style="opacity:.45;cursor:default">${ico('plus')}</button>
           <span class="spacer"></span>
@@ -365,7 +367,7 @@
     <div class="field" id="field">
       <div class="frow">
         <button class="icbtn" aria-label="Add attachment" disabled style="opacity:.45;cursor:default">${ico('plus')}</button>
-        <input id="inp" type="text" autocomplete="off" placeholder="${ph}" aria-label="Message Sam" value="${q(draft)}">
+        <textarea id="inp" rows="1" autocomplete="off" placeholder="${ph}" aria-label="Message Sam">${esc(draft)}</textarea>
         <button class="icbtn voice" aria-label="Dictate">${ico('mic')}</button>
         <button class="icbtn voice" aria-label="Talk to Sam">${ico('wave')}</button>
         <button class="send" aria-label="Send">${ico('up')}</button>
@@ -410,12 +412,19 @@
       </div>`;
       const c = document.getElementById('convo'); if (c) c.scrollTop = c.scrollHeight;
     }
-    syncText();
+    syncText(); autosize(document.getElementById('inp'));
     document.querySelectorAll('.proto button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === state));
     if (focus) { const i = document.getElementById('inp'); i && i.focus({ preventScroll: true }); }
   }
 
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  // The text box grows with what is typed, a line at a time, up to a limit, and then scrolls.
+  // The card is pinned to the bottom of the screen, so it grows upwards.
+  function autosize(t) {
+    if (!t) return;
+    t.style.height = 'auto';
+    t.style.height = Math.min(t.scrollHeight, 176) + 'px';
+  }
   function syncText() {
     const f = document.getElementById('field');
     if (f) f.classList.toggle('has-text', draft.trim().length > 0);
@@ -435,7 +444,7 @@
     say(t, "Thanks. I'm looking at that in the context of this reading.");
   }
 
-  root.addEventListener('input', e => { if (e.target.id === 'inp') { draft = e.target.value; syncText(); } });
+  root.addEventListener('input', e => { if (e.target.id === 'inp') { draft = e.target.value; syncText(); autosize(e.target); } });
 
   // Row menu and its dialogs, as in the Life chat history: New chat from this, Rename, Delete (asks first).
   let menuEl = null;
@@ -485,7 +494,7 @@
     wire(d);
   }
   root.addEventListener('keydown', e => {
-    if (e.target.id === 'inp' && e.key === 'Enter') { e.preventDefault(); submit(); }
+    if (e.target.id === 'inp' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
     if (e.key === 'Escape' && (state === 'open' || state === 'history')) { state = 'compact'; render(false); }
   });
   root.addEventListener('click', e => {
