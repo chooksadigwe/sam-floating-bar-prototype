@@ -111,9 +111,32 @@
   .head > .icbtn:last-child, .head > .hr { margin-left: auto; }
   .hr { display: flex; gap: 4px; }
   .htitle { font-weight: 700; color: var(--text-subtle); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 4px 8px 2px; }
-  .hitem { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; text-align: left; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid #ececec; background: transparent; border-radius: 12px; font-size: 14px; font-weight: 700; }
-  .hitem small { font-weight: 400; color: var(--text-subtle); white-space: nowrap; }
-  .hitem:hover { background: #f4f4f4; }
+  .hlist { display: flex; flex-direction: column; }
+  .hrow { display: flex; align-items: stretch; min-height: 48px; border-bottom: 1px solid #d0d0d0; color: var(--text-subtle); transition: background-color .15s, color .15s; }
+  .hrow:hover, .hrow.menu-open { background: #f0f9fd; color: #1d4c60; }
+  .hrow .hmain { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 6px 0 6px 8px; border: 0; background: transparent; text-align: left; cursor: pointer; font: inherit; color: inherit; border-radius: 0; }
+  .hrow .hmain span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 20px; }
+  .hrow .hmain small { flex: none; font-size: 14px; line-height: 16px; color: var(--text-subtle); white-space: nowrap; }
+  .hrow .hmore { align-self: center; width: 32px; height: 32px; margin: 0 8px; padding: 6px; border: 0; border-radius: 8px; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer; }
+  .hrow .hmore:hover { background: #e3f1f8; }
+  .hrow .hmore svg { width: 100%; height: 100%; fill: currentColor; }
+  .hmenu { position: fixed; z-index: 60; min-width: 176px; background: #fff; border: 1px solid #b3b3b3; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.18); padding: 4px; }
+  .hmenu button { display: flex; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 12px; border: 0; background: transparent; border-radius: 6px; font: 400 14px/20px inherit; font-family: inherit; color: #4a4a4a; cursor: pointer; text-align: left; white-space: nowrap; }
+  .hmenu button:hover { background: #f0f9fd; }
+  .hmenu button svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+  .hmenu button.crit { color: #a1232f; }
+  .hmenu button.crit:hover { background: #fdf0f1; }
+  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; }
+  .dlg { width: 400px; max-width: 100%; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+  .dlg h2 { margin: 0 0 8px; font-size: 20px; line-height: 28px; }
+  .dlg p { margin: 0 0 16px; color: var(--text-subtle); font-size: 14px; }
+  .dlg label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .dlg input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #8a8a8a; border-radius: 8px; font: 16px inherit; font-family: inherit; margin-bottom: 16px; }
+  .dlg .acts { display: flex; justify-content: flex-end; gap: 8px; }
+  .dlg .acts button { height: 40px; padding: 0 16px; border-radius: 8px; border: 0; font-weight: 700; font-size: 14px; font-family: inherit; cursor: pointer; background: transparent; color: #1d4c60; }
+  .dlg .acts button.fill { background: var(--fill-brand); color: #fff; }
+  .dlg .acts button.fill.crit { background: #a1232f; }
+  .dlg .acts button:disabled { opacity: .4; cursor: default; }
 
   /* The chat field: Life's field, 24px corners, 1px default outline, shadow that lifts on hover and focus. */
   .field {
@@ -258,12 +281,17 @@
     minus: '<path d="M5 12h14"/>',
     history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    more:  '<path d="M19 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm-7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm-7 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/>',
+    newchat: '<path d="M12 7a1 1 0 0 1 1 1v1h1a1 1 0 1 1 0 2h-1v1a1 1 0 1 1-2 0v-1h-1a1 1 0 1 1 0-2h1V8a1 1 0 0 1 1-1Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18 3c2.29 0 4 1.57 4 4v6a4 4 0 0 1-4 4h-1v3.3c0 1.85-2.31 2.7-3.52 1.3L9.54 17H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h12ZM6 5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h3.54a2 2 0 0 1 1.52.6L15 20.3V17a2 2 0 0 1 2-2h1a2 2 0 0 0 2-2V7c0-1.13-.83-2-2-2H6Z"/>',
+    edit:  '<path d="M21.12 2.88a3 3 0 0 0-4.24 0L6.59 13.18A2 2 0 0 0 6 14.59V16a2 2 0 0 0 2 2h1.41a2 2 0 0 0 1.42-.59L21.12 7.12a3 3 0 0 0 0-4.24ZM19.71 4.29a1 1 0 0 1 0 1.41l-1.14 1.14-1.41-1.41 1.14-1.14a1 1 0 0 1 1.41 0ZM8.58 14.01l7.17-7.17 1.41 1.41-7.17 7.17-1.41-1.41Z"/><path d="M3 20a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H3Z"/>',
+    trash: '<path d="M9 1a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2H9Z"/><path d="M10 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1Z"/><path d="M15 11a1 1 0 1 0-2 0v6a1 1 0 1 0 2 0v-6Z"/><path d="M2 6a1 1 0 0 0 1 1h1v12a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V7h1a1 1 0 1 0 0-2H3a1 1 0 0 0-1 1ZM6 19V7h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/>',
     down:  '<path d="m6 9 6 6 6-6"/>',
     up:    '<path d="M12 19V5M5 12l7-7 7 7"/>',
     heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
     close: '<path d="M18 6 6 18M6 6l12 12"/>',
     grid:  '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
   };
+  const fillIco = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   const samIco = () => `<svg class="ico sam-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.0584 16.8758C18.0427 16.8921 18.0269 16.9083 18.0109 16.9243L13.9493 20.9859C12.873 22.0622 11.1279 22.0622 10.0516 20.9859L3.51517 14.4494C1.17203 12.1063 1.17203 8.30729 3.51517 5.96415C5.85817 3.62115 9.65682 3.621 12 5.9637C14.3432 3.621 18.1418 3.62115 20.4848 5.96415C22.828 8.30729 22.828 12.1063 20.4848 14.4494L18.0584 16.8758ZM13.4147 7.37836L10.4781 10.315C9.89229 10.9007 9.89229 11.8505 10.4781 12.4363C11.0639 13.0221 12.0136 13.0221 12.5994 12.4363L13.0611 11.9746C14.4279 10.6077 16.644 10.6077 18.0109 11.9746C18.3903 12.354 18.6643 12.7988 18.8331 13.2727L19.0706 13.0352C20.6327 11.4731 20.6327 8.94046 19.0706 7.37836C17.5087 5.81641 14.9768 5.81672 13.4147 7.37836ZM16.6276 15.4782L15.462 16.6439C15.4534 16.6525 15.445 16.6612 15.4368 16.67L12.5351 19.5716C12.2398 19.8669 11.7611 19.8669 11.4658 19.5716L4.92939 13.0352C3.36729 11.4731 3.36729 8.94046 4.92938 7.37836C6.49148 5.81627 9.02414 5.81627 10.5862 7.37836L9.06386 8.90074C7.69703 10.2676 7.69703 12.4837 9.06386 13.8505C10.4307 15.2173 12.6468 15.2173 14.0136 13.8505L14.4753 13.3888C15.0611 12.803 16.0109 12.803 16.5966 13.3888C17.1719 13.964 17.1822 14.8903 16.6276 15.4782Z"/></svg>`;
   const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
@@ -272,11 +300,26 @@
     { q: 'How is translational simulation different from educational simulation?', a: 'The defining feature is purpose: translational simulation aims to improve how care is delivered, wherever it runs.' },
     { q: 'How do I narrow a broad improvement topic into a simulation focus?', a: 'Start from a real problem, then ask what you need to learn about it. I can help you narrow it step by step.' },
   ];
-  const CHATS = [
-    { title: 'Difference between in situ and translational simulation', when: 'Today' },
-    { title: 'Explain “latent safety threat”', when: 'Yesterday' },
-    { title: 'Plan a simulation for a revised sepsis pathway', when: 'Mon' },
-  ];
+  const MIN = 60e3, HR = 60 * MIN, DAY = 24 * HR;
+  let CHATS = [
+    { title: 'Where do I find last month’s results?', ago: 22 * MIN },
+    { title: 'Outline a team huddle', ago: 5 * HR },
+    { title: 'Draft a message to the team about the new reporting schedule', ago: 1 * DAY + HR },
+    { title: 'What changed in the reporting this quarter?', ago: 4 * DAY },
+    { title: 'Summarise the feedback from the last workshop', ago: 12 * DAY },
+    { title: 'Compare the two training plans', ago: 34 * DAY },
+  ].map((c, i) => ({ ...c, id: 'c' + i, savedAt: Date.now() - c.ago }));
+  const whenSaved = t => {
+    const m = Math.floor(Math.max(0, Date.now() - t) / MIN);
+    if (m < 1) return 'Just now';
+    if (m < 60) return m + 'm ago';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + 'h ago';
+    const d = Math.floor(h / 24);
+    if (d === 1) return 'Yesterday';
+    if (d < 7) return d + ' days ago';
+    return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  };
   const root = document.getElementById('sam');
   let state = 'compact';
   let draft = '';
@@ -333,8 +376,7 @@
         ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="true">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Collapse Sam" title="Collapse">${ico('down')}</button></span>`)}
         <div class="convo" aria-label="Chat history">
           <div class="htitle">Recent chats</div>
-          ${CHATS.map((c, i) => `<button class="hitem" data-chat="${i}"><span>${c.title}</span><small>${c.when}</small></button>`).join('')}
-          <div class="stub">Prototype: these are placeholder chats.</div>
+          <div class="hlist">${CHATS.map((c, i) => `<div class="hrow" data-id="${c.id}"><button class="hmain" data-chat="${i}"><span>${c.title}</span><small>${whenSaved(c.savedAt)}</small></button><button class="hmore" data-more-chat="${i}" aria-haspopup="menu" aria-label="More actions for “${c.title}”" title="More actions">${fillIco('more')}</button></div>`).join('')}</div>
         </div>
       </div>`;
     } else {
@@ -383,6 +425,54 @@
   }
 
   root.addEventListener('input', e => { if (e.target.id === 'inp') { draft = e.target.value; syncText(); } });
+
+  // Row menu and its dialogs, as in the Life chat history: New chat from this, Rename, Delete (asks first).
+  let menuEl = null;
+  function closeMenu() {
+    if (menuEl) { menuEl.remove(); menuEl = null; }
+    document.querySelectorAll('.hrow.menu-open').forEach(r => r.classList.remove('menu-open'));
+  }
+  function openMenu(btn, i) {
+    const same = menuEl && menuEl.dataset.i === String(i);
+    closeMenu(); if (same) return;
+    const chat = CHATS[i];
+    btn.closest('.hrow').classList.add('menu-open');
+    menuEl = document.createElement('div');
+    menuEl.className = 'hmenu'; menuEl.setAttribute('role', 'menu'); menuEl.dataset.i = i;
+    menuEl.innerHTML = `<button role="menuitem" data-a="fork">${fillIco('newchat')}New chat from this</button>
+      <button role="menuitem" data-a="rename">${fillIco('edit')}Rename</button>
+      <button role="menuitem" data-a="delete" class="crit">${fillIco('trash')}Delete</button>`;
+    document.body.appendChild(menuEl);
+    const r = btn.getBoundingClientRect();
+    const w = menuEl.offsetWidth, h = menuEl.offsetHeight;
+    menuEl.style.left = Math.max(8, r.right - w) + 'px';
+    menuEl.style.top = (r.bottom + h + 8 > innerHeight ? Math.max(8, r.top - h - 4) : r.bottom + 4) + 'px';
+    menuEl.addEventListener('click', ev => {
+      const a = ev.target.closest('button')?.dataset.a; if (!a) return;
+      closeMenu();
+      if (a === 'fork') { messages = []; draft = ''; state = 'open'; render(true); }
+      if (a === 'rename') dialog(`<h2>Rename chat</h2><label for="rn">Chat name</label><input id="rn" value="${chat.title.replace(/"/g, '&quot;')}"><div class="acts"><button data-x>Cancel</button><button class="fill" data-ok>Save</button></div>`, d => {
+        const inp = d.querySelector('input'); inp.focus(); inp.select();
+        const save = () => { const v = inp.value.trim(); if (!v) return; chat.title = v; d.parentNode.remove(); render(false); };
+        d.querySelector('[data-ok]').onclick = save;
+        inp.oninput = () => d.querySelector('[data-ok]').disabled = !inp.value.trim();
+        inp.onkeydown = ev2 => { if (ev2.key === 'Enter') save(); };
+      });
+      if (a === 'delete') dialog(`<h2>Delete this chat?</h2><p>“${chat.title}” will be gone for good. This cannot be undone.</p><div class="acts"><button data-x>Cancel</button><button class="fill crit" data-ok>Delete</button></div>`, d => {
+        d.querySelector('[data-ok]').onclick = () => { CHATS = CHATS.filter(c => c !== chat); d.parentNode.remove(); render(false); };
+      });
+    });
+  }
+  function dialog(html, wire) {
+    const sc = document.createElement('div'); sc.className = 'scrim';
+    sc.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+    document.body.appendChild(sc);
+    const d = sc.firstChild;
+    sc.addEventListener('mousedown', ev => { if (ev.target === sc) sc.remove(); });
+    d.querySelector('[data-x]').onclick = () => sc.remove();
+    document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { sc.remove(); document.removeEventListener('keydown', esc); } });
+    wire(d);
+  }
   root.addEventListener('keydown', e => {
     if (e.target.id === 'inp' && e.key === 'Enter') { e.preventDefault(); submit(); }
     if (e.key === 'Escape' && (state === 'open' || state === 'history')) { state = 'compact'; render(false); }
@@ -390,6 +480,7 @@
   root.addEventListener('click', e => {
     const t = e.target.closest('button, .field'); if (!t) return;
     if (t.dataset.more) { messages = []; state = 'open'; render(true); return; }
+    if (t.dataset.moreChat) { openMenu(t, +t.dataset.moreChat); return; }
     if (t.dataset.q) { const x = QUESTIONS[+t.dataset.q]; say(x.q, x.a); return; }
     if (t.dataset.action) { const a = ACTIONS[+t.dataset.action]; say(a.label, a.reply); return; }
     if (t.id === 'history') { if (state === 'history') { state = prev; } else { prev = state; state = 'history'; } render(false); return; }
@@ -398,8 +489,9 @@
     if (t.classList.contains('send')) { submit(); return; }
   });
   document.addEventListener('click', e => {
+    if (!e.target.closest('.hmore, .hmenu')) closeMenu();
     // A click on something Sam just re-rendered is no longer inside the box: it is still a click on Sam.
-    if ((state === 'open' || state === 'history') && e.target.isConnected && !root.contains(e.target) && !e.target.closest('.proto')) { state = 'compact'; render(false); }
+    if ((state === 'open' || state === 'history') && e.target.isConnected && !root.contains(e.target) && !e.target.closest('.proto, .hmenu, .scrim')) { state = 'compact'; render(false); }
   });
   document.querySelector('.proto').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
