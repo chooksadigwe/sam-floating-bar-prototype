@@ -188,7 +188,7 @@
   .pill svg { width: 16px; height: 16px; }
   .pill:hover { border-color: var(--border-default); background: #f6f6f6; color: var(--text); }
   .sam :focus-visible { outline: 2px solid var(--fill-brand); outline-offset: 2px; }
-  .sam input:focus-visible { outline: none; }   /* the field itself shows focus (darker outline, lifted shadow) */
+  .sam input:focus-visible, .sam textarea:focus-visible { outline: none; }   /* the field itself shows focus (darker outline, lifted shadow) */
 
   /* Open conversation */
   .convo { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 12px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
