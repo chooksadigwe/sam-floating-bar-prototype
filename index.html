@@ -75,6 +75,12 @@
     right: 24px; bottom: 24px;
     width: min(36rem, calc(100% - 3rem));   /* 576px, as in our earlier work; bottom right, 24px in from the corner */
   }
+  .sam[data-state="min"] { width: auto; }
+  .launcher { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--fill-brand); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.2); transition: transform .15s, background-color .15s; animation: pop .18s ease-out; }
+  .launcher:hover { transform: scale(1.06); background: #163b4c; }
+  .launcher:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--fill-brand); }
+  .launcher .ico { width: 28px; height: 28px; }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .sam [hidden] { display: none !important; }
 
   /* The card. Compact and open share the open floating box's styling: white, subtle outline,
@@ -263,6 +269,7 @@
     <button data-go="compact" aria-pressed="true">Compact</button>
     <button data-go="open" aria-pressed="false">Open</button>
     <button data-go="history" aria-pressed="false">History</button>
+    <button data-go="min" aria-pressed="false">Minimised</button>
   </div>
 </div>
 
@@ -365,15 +372,17 @@
 
   function render(focus) {
     root.dataset.state = state;
-    if (state === 'compact') {
+    if (state === 'min') {
+      root.innerHTML = `<button class="launcher" id="launch" aria-label="Open Sam" title="Chat with Sam">${samIco()}</button>`;
+    } else if (state === 'compact') {
       root.innerHTML = `<div class="card-sam">
-        ${head(`<button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="false">${ico('history')}</button>`)}
+        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="false">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Minimise Sam" title="Minimise">${ico('down')}</button></span>`)}
         ${tallField('Sam here – what do you want to do?...')}
         ${pills()}
       </div>`;
     } else if (state === 'history') {
       root.innerHTML = `<div class="card-sam open hug">
-        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="true">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Collapse Sam" title="Collapse">${ico('down')}</button></span>`)}
+        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="true">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Minimise Sam" title="Minimise">${ico('down')}</button></span>`)}
         <div class="convo" aria-label="Chat history">
           <div class="htitle">Recent chats</div>
           <div class="hlist">${CHATS.map((c, i) => `<div class="hrow" data-id="${c.id}"><button class="hmain" data-chat="${i}"><span>${c.title}</span><small>${whenSaved(c.savedAt)}</small></button><button class="hmore" data-more-chat="${i}" aria-haspopup="menu" aria-label="More actions for “${c.title}”" title="More actions">${fillIco('more')}</button></div>`).join('')}</div>
@@ -384,7 +393,7 @@
         ? `<div class="me">${esc(m.text)}</div>`
         : `<div class="sam-msg">${esc(m.text)}</div>`).join('');
       root.innerHTML = `<div class="card-sam open">
-        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="false">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Collapse Sam" title="Collapse">${ico('down')}</button></span>`)}
+        ${head(`<span class="hr"><button class="icbtn" id="history" aria-label="Chat history" title="Chat history" aria-pressed="false">${ico('history')}</button><button class="icbtn" id="collapse" aria-label="Minimise Sam" title="Minimise">${ico('down')}</button></span>`)}
         ${messages.length ? `<div class="convo" id="convo" aria-live="polite">
           ${log}
           <div class="stub">Prototype: Samaritan’s real answer would continue here.</div>
@@ -485,7 +494,8 @@
     if (t.dataset.action) { const a = ACTIONS[+t.dataset.action]; say(a.label, a.reply); return; }
     if (t.id === 'history') { if (state === 'history') { state = prev; } else { prev = state; state = 'history'; } render(false); return; }
     if (t.dataset.chat) { const c = CHATS[+t.dataset.chat]; messages = [{ who: 'me', text: c.title }, { who: 'sam', text: 'Picking up where we left off. (Prototype: the saved conversation would load here.)' }]; state = 'open'; render(true); return; }
-    if (t.id === 'collapse') { state = 'compact'; render(false); return; }
+    if (t.id === 'collapse') { state = 'min'; render(false); return; }
+    if (t.id === 'launch') { state = messages.length ? 'open' : 'compact'; render(true); return; }
     if (t.classList.contains('send')) { submit(); return; }
   });
   document.addEventListener('click', e => {
